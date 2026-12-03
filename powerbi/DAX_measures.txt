@@ -1,0 +1,40 @@
+Create these measures in Power BI after importing the cleaned_marketing_data.csv table.
+Assumed table name: marketing_data.
+
+Total Spend = SUM(marketing_data[Spend])
+
+Total Revenue = SUM(marketing_data[Revenue])
+
+Total Conversions = SUM(marketing_data[Conversions])
+
+Total Clicks = SUM(marketing_data[Clicks])
+
+Total Impressions = SUM(marketing_data[Impressions])
+
+Overall ROI % =
+DIVIDE([Total Revenue] - [Total Spend], [Total Spend], 0) * 100
+
+ROAS =
+DIVIDE([Total Revenue], [Total Spend], 0)
+
+CTR % =
+DIVIDE([Total Clicks], [Total Impressions], 0) * 100
+
+Conversion Rate % =
+DIVIDE([Total Conversions], [Total Clicks], 0) * 100
+
+Cost Per Click =
+DIVIDE([Total Spend], [Total Clicks], 0)
+
+Cost Per Acquisition =
+DIVIDE([Total Spend], [Total Conversions], 0)
+
+Campaign Count =
+DISTINCTCOUNT(marketing_data[Campaign_ID])
+
+Suggested visuals:
+1. Overview: KPI cards for Total Spend, Total Revenue, Overall ROI %, Total Conversions; line chart by Date; bar chart by Channel.
+2. Channel analysis: bar chart for ROI by Channel; clustered columns for Spend vs Revenue; table of campaign-level metrics; slicers for Date and Channel.
+3. Budget analysis: current Spend by Channel, Suggested Budget by Channel (import budget_recommendation.csv), Budget Change by Channel, and a table with ROI/ROAS.
+
+Important: format ROI, CTR and conversion rate as percentages. If you use the measures above, they return percentage points (e.g. 25 means 25%), so do not apply Power BI percentage formatting unless you remove the * 100 from the measure.
